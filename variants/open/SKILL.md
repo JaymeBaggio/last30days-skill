@@ -3,7 +3,7 @@ name: last30days
 version: "2.1-open"
 description: "Research topics, manage watchlists, get briefings, query history. Also triggered by 'last30'. Sources: Reddit, X, YouTube, web."
 argument-hint: 'last30 AI video tools, last30 watch my competitor every week, last30 give me my briefing'
-allowed-tools: Bash, Read, Write, AskUserQuestion, WebSearch
+allowed-tools: Bash, Read, Write, AskUserQuestion, WebSearch, mcp__perplexity__perplexity_search, mcp__perplexity__perplexity_ask
 ---
 
 # last30days (open variant): Research + Watchlist + Briefings
@@ -61,6 +61,7 @@ At session start, read `${SKILL_ROOT}/variants/open/context.md` for user prefere
 | `PARALLEL_API_KEY` | Optional | Web search via Parallel AI |
 | `BRAVE_API_KEY` | Optional | Web search via Brave Search |
 | `OPENROUTER_API_KEY` | Optional | Web search via Perplexity Sonar Pro |
+| `PERPLEXITY_API_KEY` | Optional | Perplexity MCP server (enhanced web search) |
 
 Bird CLI provides free X search if installed. YouTube search uses yt-dlp (free).
 

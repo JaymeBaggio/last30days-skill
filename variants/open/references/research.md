@@ -47,9 +47,18 @@ The script auto-detects: API keys, Bird CLI, yt-dlp, web search backends.
 
 ---
 
-**Step 2: WebSearch (supplement)**
+**Step 2: Perplexity MCP + WebSearch (supplement)**
 
-After the script finishes, use your WebSearch tool for additional coverage.
+After the script finishes, use **Perplexity MCP** (preferred) and/or **WebSearch** for additional coverage.
+
+### Perplexity MCP (preferred when available)
+
+If `perplexity_search` or `perplexity_ask` MCP tools are available, use them first for higher-quality, citation-backed results.
+
+- **`perplexity_ask`** — Natural-language synthesis with citations. Best for PROMPTING and GENERAL.
+- **`perplexity_search`** — Ranked search results with URLs. Best for RECOMMENDATIONS and NEWS.
+
+### WebSearch (fallback or supplement)
 
 Choose queries based on QUERY_TYPE:
 
@@ -116,7 +125,7 @@ All agents reported back!
 |- Reddit: {N} threads | {N} upvotes | {N} comments
 |- X: {N} posts | {N} likes | {N} reposts
 |- YouTube: {N} videos | {N} views | {N} with transcripts
-|- Web: {N} pages (supplementary)
+|- Web: {N} pages (Perplexity + WebSearch)
 |- Top voices: @{handle1}, @{handle2} | r/{sub1}, r/{sub2}
 ---
 ```

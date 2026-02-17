@@ -3,7 +3,7 @@ name: last30days
 version: "2.1"
 description: "Research a topic from the last 30 days. Also triggered by 'last30'. Sources: Reddit, X, YouTube, web. Become an expert and write copy-paste-ready prompts."
 argument-hint: 'last30 AI video tools, last30 best project management tools'
-allowed-tools: Bash, Read, Write, AskUserQuestion, WebSearch
+allowed-tools: Bash, Read, Write, AskUserQuestion, WebSearch, mcp__perplexity__perplexity_search, mcp__perplexity__perplexity_ask
 ---
 
 # last30days v2.1: Research Any Topic from the Last 30 Days
@@ -95,9 +95,27 @@ The script will automatically:
 
 ---
 
-## STEP 2: DO WEBSEARCH AFTER SCRIPT COMPLETES
+## STEP 2: PERPLEXITY MCP + WEBSEARCH AFTER SCRIPT COMPLETES
 
-After the script finishes, do WebSearch to supplement with blogs, tutorials, and news.
+After the script finishes, use **Perplexity MCP** (preferred) and/or **WebSearch** to supplement with blogs, tutorials, and news.
+
+### Perplexity MCP (preferred when available)
+
+If the `perplexity_search` or `perplexity_ask` MCP tools are available, use them **first** — they return higher-quality, citation-backed results with source URLs and dates.
+
+- **`perplexity_ask`** — Best for synthesis queries. Ask it a natural-language question about the topic and it returns a researched answer with citations. Use this for PROMPTING and GENERAL query types.
+- **`perplexity_search`** — Best for discovery queries. Returns ranked search results with URLs. Use this for RECOMMENDATIONS and NEWS query types.
+
+Example Perplexity queries by QUERY_TYPE:
+
+**If RECOMMENDATIONS**: `perplexity_search("best {TOPIC} recommendations and most popular options in 2026")`
+**If NEWS**: `perplexity_search("{TOPIC} latest news announcements updates 2026")`
+**If PROMPTING**: `perplexity_ask("What are the most effective {TOPIC} prompting techniques and examples being used right now?")`
+**If GENERAL**: `perplexity_ask("What are people discussing about {TOPIC} right now? Focus on recent developments and community opinions.")`
+
+### WebSearch (fallback or supplement)
+
+Also do WebSearch to supplement (or provide all data if Perplexity MCP is unavailable).
 
 For **ALL modes**, do WebSearch to supplement (or provide all data in web-only mode).
 
@@ -280,7 +298,7 @@ KEY PATTERNS from the research:
 ├─ 🟠 Reddit: {N} threads │ {N} upvotes │ {N} comments
 ├─ 🔵 X: {N} posts │ {N} likes │ {N} reposts
 ├─ 🔴 YouTube: {N} videos │ {N} views │ {N} with transcripts
-├─ 🌐 Web: {N} pages (supplementary)
+├─ 🌐 Web: {N} pages (Perplexity + WebSearch)
 └─ 🗣️ Top voices: @{handle1} ({N} likes), @{handle2} │ r/{sub1}, r/{sub2}
 ---
 ```
